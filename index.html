@@ -1,0 +1,236 @@
+index.html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nhã Phương ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1);
+overflow-x:hidden;
+color:white;
+text-align:center;
+}
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+#intro h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:20px;
+font-size:20px;
+cursor:pointer;
+background:white;
+color:#ff4d88;
+font-weight:bold;
+}
+
+#main{
+display:none;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+max-width:900px;
+margin:auto;
+}
+
+.gallery{
+margin-top:30px;
+}
+
+.gallery img{
+width:90%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,255,255,.6);
+display:none;
+}
+
+#typing{
+font-size:22px;
+line-height:1.8;
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+animation:fly 6s linear infinite;
+pointer-events:none;
+}
+
+@keyframes fly{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+.footer{
+margin-top:40px;
+font-size:22px;
+}
+
+.countdown{
+font-size:26px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+<h1>🎁 Có một món quà đặc biệt dành cho Lê Thị Nhã Phương ❤️</h1>
+<button onclick="openGift()">Mở quà 💌</button>
+</div>
+
+<div id="main">
+
+<div class="card">
+
+<h1>🎂 Chúc Mừng Sinh Nhật Lê Thị Nhã Phương 🎂</h1>
+
+<div id="typing"></div>
+
+<div class="countdown">
+✨ Hôm nay là ngày đặc biệt nhất của Nhã Phương ✨
+</div>
+
+<div class="gallery">
+<img src="anh1.jpg" class="slide">
+<img src="anh2.jpg" class="slide">
+<img src="anh3.jpg" class="slide">
+<img src="anh4.jpg" class="slide">
+<img src="anh5.jpg" class="slide">
+<img src="anh6.jpg" class="slide">
+<img src="anh7.jpg" class="slide">
+</div>
+
+<div class="footer">
+❤️ Happy Birthday ❤️
+<br><br>
+Cảm ơn vì đã là một người bạn thân tuyệt vời.
+<br>
+Chúc cậu tuổi mới luôn vui vẻ, bình an và gặp thật nhiều may mắn.
+<br><br>
+🎉 Chúc mừng sinh nhật Nhã Phương 🎉
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const message = `
+Cảm ơn vì đã xuất hiện trong cuộc đời này.
+
+Chúc cậu tuổi mới luôn vui vẻ, hạnh phúc và đạt được những điều mình mong muốn.
+
+Mong rằng nụ cười ấy sẽ luôn rạng rỡ như hôm nay.
+
+Dù sau này có thế nào đi nữa,
+hy vọng chúng ta vẫn sẽ giữ những kỷ niệm đẹp như bây giờ.
+
+Happy Birthday Nhã Phương ❤️
+`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < message.length){
+
+document.getElementById("typing").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,50);
+
+}
+
+}
+
+function openGift(){
+
+document.getElementById("intro").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+typeWriter();
+
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},250);
+
+
+let slides=document.querySelectorAll(".slide");
+
+let index=0;
+
+function showSlides(){
+
+slides.forEach(s=>s.style.display="none");
+
+slides[index].style.display="block";
+
+index++;
+
+if(index>=slides.length) index=0;
+
+}
+
+setInterval(showSlides,2500);
+
+showSlides();
+
+</script>
+
+</body>
+</html>
